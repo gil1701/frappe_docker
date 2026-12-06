@@ -1,0 +1,39 @@
+services:
+  dgii-mock:
+    image: custom-latest:16
+    platform: linux/amd64
+    restart: unless-stopped
+    command:
+      - /home/frappe/frappe-bench/env/bin/python
+      - -m
+      - dgii_encf.dgii_encf.api_mock
+    environment:
+      DGII_MOCK_BIND: 0.0.0.0
+      DGII_MOCK_PORT: "8090"
+      DGII_MOCK_STATUS: ${DGII_MOCK_STATUS:-Aceptado}
+    ports:
+      - "127.0.0.1:${DGII_MOCK_HTTP_PORT:-8082}:8090"
+
+  ecf-provider-mock:
+    image: custom-latest:16
+    platform: linux/amd64
+    restart: unless-stopped
+    command:
+      - /home/frappe/frappe-bench/env/bin/python
+      - -m
+      - dgii_encf.dgii_encf.provider_mock
+    depends_on:
+      frontend:
+        condition: service_started
+    environment:
+      DGII_PROVIDER_MOCK_BIND: 0.0.0.0
+      DGII_PROVIDER_MOCK_PORT: "8091"
+      DGII_PROVIDER_RECEIVER_URL: http://frontend:8081
+      DGII_PROVIDER_SITE: gutigroup.gutitravel.com.do
+      DGII_PROVIDER_RNC: ${DGII_PROVIDER_RNC:-00112226261}
+      DGII_PROVIDER_P12_PATH: /data/provider-mock-${DGII_PROVIDER_RNC:-00112226261}.p12
+    ports:
+      - "127.0.0.1:${DGII_PROVIDER_MOCK_HTTP_PORT:-8083}:8091"
+    volumes:
+      - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
+      - ./provider-mock-data:/data

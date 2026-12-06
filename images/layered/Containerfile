@@ -37,6 +37,9 @@ USER frappe
 
 COPY --from=builder --chown=frappe:0 /home/frappe/frappe-bench /home/frappe/frappe-bench
 
+COPY patches/assistant.py \
+/home/frappe/frappe-bench/apps/frappe/frappe/flow/assistant/assistant.py
+
 WORKDIR /home/frappe/frappe-bench
 
 # Keep the COPY destination group-writable and move assets to image-layer storage
@@ -50,6 +53,11 @@ VOLUME [ \
 ]
 
 USER root
+RUN apt-get update && \
+    apt-get install -y procps && \
+    rm -rf /var/lib/apt/lists/*
+
+
 # This entrypoint script link build assets of the image to the mounted sites volume at container initialization
 COPY resources/core/main-entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod 755 /usr/local/bin/entrypoint.sh

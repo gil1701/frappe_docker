@@ -1,0 +1,29 @@
+services:
+  backend:
+    volumes:
+      - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
+      - /home/odalis/pos_next:/home/frappe/frappe-bench/apps/pos_next
+
+  queue-short:
+    volumes:
+      - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
+      - /home/odalis/pos_next:/home/frappe/frappe-bench/apps/pos_next
+
+  queue-long:
+    volumes:
+      - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
+      - /home/odalis/pos_next:/home/frappe/frappe-bench/apps/pos_next
+
+  scheduler:
+    volumes:
+      - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
+      - /home/odalis/pos_next:/home/frappe/frappe-bench/apps/pos_next
+
+  websocket:
+    volumes:
+      - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
+      - /home/odalis/pos_next:/home/frappe/frappe-bench/apps/pos_next
+  frontend:
+     volumes:
+      - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
+      - /home/odalis/pos_next:/home/frappe/frappe-bench/apps/pos_next
