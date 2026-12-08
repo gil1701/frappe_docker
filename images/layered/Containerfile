@@ -27,7 +27,7 @@ RUN --mount=type=secret,id=apps_json,target=/opt/frappe/apps.json,uid=1000,gid=0
     --verbose \
     /home/frappe/frappe-bench && \
   cd /home/frappe/frappe-bench && \
-  echo "{}" > sites/common_site_config.json && \
+  echo '{"flow_server_manager":"supervisor"}' > sites/common_site_config.json && \
   find apps -mindepth 1 -path "*/.git" | xargs rm -fr && \
   chmod -R g=u /home/frappe/frappe-bench
 
@@ -39,6 +39,13 @@ COPY --from=builder --chown=frappe:0 /home/frappe/frappe-bench /home/frappe/frap
 
 COPY patches/assistant.py \
 /home/frappe/frappe-bench/apps/frappe/frappe/flow/assistant/assistant.py
+COPY patches/flow_server_restart.py \
+/home/frappe/frappe-bench/apps/frappe/frappe/flow/flow_server_restart.py
+COPY patches/register_flow_server_restart_hook.py \
+/home/frappe/frappe-bench/register_flow_server_restart_hook.py
+RUN python /home/frappe/frappe-bench/register_flow_server_restart_hook.py \
+  /home/frappe/frappe-bench/apps/frappe/frappe/hooks.py && \
+  rm /home/frappe/frappe-bench/register_flow_server_restart_hook.py
 
 WORKDIR /home/frappe/frappe-bench
 
@@ -54,8 +61,41 @@ VOLUME [ \
 
 USER root
 RUN apt-get update && \
-    apt-get install -y procps && \
+    apt-get install -y --no-install-recommends procps supervisor && \
     rm -rf /var/lib/apt/lists/*
+
+RUN <<'EOF'
+cat > /etc/supervisor/flow-server.conf <<'SUPERVISOR'
+[supervisord]
+nodaemon=true
+logfile=/dev/fd/1
+logfile_maxbytes=0
+pidfile=/tmp/supervisord.pid
+childlogdir=/tmp
+
+[program:backend]
+command=/usr/local/bin/start.sh
+directory=/home/frappe/frappe-bench
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+stdout_logfile=/dev/fd/1
+stdout_logfile_maxbytes=0
+stderr_logfile=/dev/fd/2
+stderr_logfile_maxbytes=0
+
+[program:flow-server]
+command=bench flow-server serve
+directory=/home/frappe/frappe-bench
+autostart=true
+autorestart=true
+stdout_logfile=/dev/fd/1
+stdout_logfile_maxbytes=0
+stderr_logfile=/dev/fd/2
+stderr_logfile_maxbytes=0
+SUPERVISOR
+EOF
 
 
 # This entrypoint script link build assets of the image to the mounted sites volume at container initialization
@@ -68,4 +108,4 @@ RUN chmod 755 /usr/local/bin/start.sh
 USER frappe
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 
-CMD ["start.sh"]
+CMD ["bash", "-c", "bench set-config -g flow_server_manager supervisor && exec supervisord -n -c /etc/supervisor/flow-server.conf"]
