@@ -10,9 +10,5 @@
   {
     "url": "https://github.com/gil1701/pos_next.git",
     "branch": "master"
-  },
-  {
-     "url": "https://github.com/frappe/flow_client.git",
-     "branch": "develop"
   }
 ]
