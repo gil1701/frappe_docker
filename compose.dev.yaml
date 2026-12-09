@@ -3,27 +3,33 @@ services:
     volumes:
       - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
       - /home/odalis/pos_next:/home/frappe/frappe-bench/apps/pos_next
+      - /home/odalis/erpnext:/home/frappe/frappe-bench/apps/erpnext
 
   queue-short:
     volumes:
       - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
       - /home/odalis/pos_next:/home/frappe/frappe-bench/apps/pos_next
+      - /home/odalis/erpnext:/home/frappe/frappe-bench/apps/erpnext
 
   queue-long:
     volumes:
       - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
       - /home/odalis/pos_next:/home/frappe/frappe-bench/apps/pos_next
+      - /home/odalis/erpnext:/home/frappe/frappe-bench/apps/erpnext
 
   scheduler:
     volumes:
       - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
       - /home/odalis/pos_next:/home/frappe/frappe-bench/apps/pos_next
+      - /home/odalis/erpnext:/home/frappe/frappe-bench/apps/erpnext
 
   websocket:
     volumes:
       - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
       - /home/odalis/pos_next:/home/frappe/frappe-bench/apps/pos_next
+      - /home/odalis/erpnext:/home/frappe/frappe-bench/apps/erpnext
   frontend:
      volumes:
       - /home/odalis/dgii_encf:/home/frappe/frappe-bench/apps/dgii_encf
       - /home/odalis/pos_next:/home/frappe/frappe-bench/apps/pos_next
+      - /home/odalis/erpnext:/home/frappe/frappe-bench/apps/erpnext
