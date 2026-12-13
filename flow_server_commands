@@ -1,0 +1,5 @@
+Command	What it does
+bench flow-server status	Shows whether the server is running and which sites it serves.
+bench flow-server start		Starts the server.
+bench flow-server stop		Stops the server.
+bench flow-server restart	Restarts the server. Run it after you update Frappe.

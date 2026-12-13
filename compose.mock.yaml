@@ -29,7 +29,7 @@ services:
       DGII_PROVIDER_MOCK_BIND: 0.0.0.0
       DGII_PROVIDER_MOCK_PORT: "8091"
       DGII_PROVIDER_RECEIVER_URL: http://frontend:8081
-      DGII_PROVIDER_SITE: gutigroup.gutitravel.com.do
+      DGII_PROVIDER_SITE: ecf.gutitravel.com.do
       DGII_PROVIDER_RNC: ${DGII_PROVIDER_RNC:-00112226261}
       DGII_PROVIDER_P12_PATH: /data/provider-mock-${DGII_PROVIDER_RNC:-00112226261}.p12
     ports:
