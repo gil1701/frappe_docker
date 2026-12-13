@@ -66,12 +66,22 @@ RUN apt-get update && \
 
 RUN <<'EOF'
 cat > /etc/supervisor/flow-server.conf <<'SUPERVISOR'
+[unix_http_server]
+file=/tmp/supervisor.sock
+chmod=0700
+
 [supervisord]
 nodaemon=true
 logfile=/dev/fd/1
 logfile_maxbytes=0
 pidfile=/tmp/supervisord.pid
 childlogdir=/tmp
+
+[rpcinterface:supervisor]
+supervisor.rpcinterface_factory = supervisor.rpcinterface:make_main_rpcinterface
+
+[supervisorctl]
+serverurl=unix:///tmp/supervisor.sock
 
 [program:backend]
 command=/usr/local/bin/start.sh
