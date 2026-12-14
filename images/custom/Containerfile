@@ -160,9 +160,14 @@ RUN --mount=type=secret,id=apps_json,target=/opt/frappe/apps.json,uid=1000,gid=0
 
 FROM base AS backend
 
+
 USER frappe
 
 COPY --from=builder --chown=frappe:0 /home/frappe/frappe-bench /home/frappe/frappe-bench
+
+# Correccion de reintentos HTTP 429 para Groq en Frappe Flow
+COPY --chown=frappe:0 resources/core/flow_errors_groq_fix.py /home/frappe/frappe-bench/apps/frappe/flow/harness/src/flow_harness/model/errors.py
+
 
 WORKDIR /home/frappe/frappe-bench
 

@@ -37,6 +37,10 @@ USER frappe
 
 COPY --from=builder --chown=frappe:0 /home/frappe/frappe-bench /home/frappe/frappe-bench
 
+# Correccion de errores HTTP 429 de Groq
+COPY --chown=frappe:0 resources/core/flow_errors_groq_fix.py /home/frappe/frappe-bench/apps/frappe/flow/harness/src/flow_harness/model/errors.py
+
+
 COPY patches/assistant.py \
 /home/frappe/frappe-bench/apps/frappe/frappe/flow/assistant/assistant.py
 COPY patches/flow_server_restart.py \
