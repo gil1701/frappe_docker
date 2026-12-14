@@ -7,7 +7,7 @@ services:
       GUNICORN_THREADS: "4"
       GUNICORN_TIMEOUT: "120"
       GUNICORN_WORKERS: "2"
-    image: custom051226:16
+    image: custom051226:16-groq-layered-v2
     networks:
       default: null
     platform: linux/amd64
@@ -35,7 +35,7 @@ services:
       REDIS_CACHE: redis-cache:6379
       REDIS_QUEUE: redis-queue:6379
       SOCKETIO_PORT: "9000"
-    image: custom051226:16
+    image: custom051226:16-groq-layered-v2
     networks:
       default: null
     platform: linux/amd64
@@ -99,7 +99,7 @@ services:
       UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
       UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
       UPSTREAM_REAL_IP_RECURSIVE: 'off'
-    image: custom051226:16
+    image: custom051226:16-groq-layered-v2
     networks:
       default: null
     platform: linux/amd64
@@ -130,7 +130,7 @@ services:
       - worker
       - --queue
       - long,default,short
-    image: custom051226:16
+    image: custom051226:16-groq-layered-v2
     networks:
       default: null
     platform: linux/amd64
@@ -151,7 +151,7 @@ services:
       - worker
       - --queue
       - short,default
-    image: custom051226:16
+    image: custom051226:16-groq-layered-v2
     networks:
       default: null
     platform: linux/amd64
@@ -185,7 +185,7 @@ services:
     command:
       - bench
       - schedule
-    image: custom051226:16
+    image: custom051226:16-groq-layered-v2
     networks:
       default: null
     platform: linux/amd64
@@ -204,7 +204,7 @@ services:
     command:
       - node
       - /home/frappe/frappe-bench/apps/frappe/socketio.js
-    image: custom051226:16
+    image: custom051226:16-groq-layered-v2
     networks:
       default: null
     platform: linux/amd64
@@ -232,13 +232,13 @@ x-backend-defaults:
   depends_on:
     configurator:
       condition: service_completed_successfully
-  image: custom051226:16
+  image: custom051226:16-groq-layered-v2
   pull_policy: missing
   restart: on-failure
   volumes:
     - sites:/home/frappe/frappe-bench/sites
 x-customizable-image:
-  image: custom051226:16
+  image: custom051226:16-groq-layered-v2
   pull_policy: missing
   restart: on-failure
 x-depends-on-configurator:

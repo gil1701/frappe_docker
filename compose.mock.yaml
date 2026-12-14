@@ -1,4 +1,16 @@
 services:
+  provider-mock-init:
+    image: custom-test:16
+    user: "0:0"
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        chown 1000:0 /data
+        chmod 755 /data
+    volumes:
+      - ./provider-mock-data:/data
+
   dgii-mock:
     image: custom-test:16
     platform: linux/amd64
@@ -25,6 +37,8 @@ services:
     depends_on:
       frontend:
         condition: service_started
+      provider-mock-init:
+         condition: service_completed_successfully
     environment:
       DGII_PROVIDER_MOCK_BIND: 0.0.0.0
       DGII_PROVIDER_MOCK_PORT: "8091"
