@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://github.com/frappe/erpnext",
+    "branch": develop"
+  },
+  {
+    "url": "https://github.com/gil1701/dgii_encf.git",
+    "branch": "master"
+  },
+  {
+    "url": "https://github.com/gil1701/pos_next.git",
+    "branch": "master"
+  }
+]

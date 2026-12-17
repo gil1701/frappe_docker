@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BACKEND="frappe-test-backend-1"
+DATABASE="frappe-test-db-1"
+SITE="ecf.gutitravel.com.do"
+
+CONFIG="$HOME/frappe_docker/.mariadb-test-root.cnf"
+
+if [ ! -f "$CONFIG" ]; then
+    echo "ERROR: No existe archivo de credenciales"
+    exit 1
+fi
+
+echo "===== RECUPERACION FRAPPE ====="
+echo "Sitio: $SITE"
+echo "Backend: $BACKEND"
+echo "MariaDB: $DATABASE"
+
+DB_USER=$(docker exec "$BACKEND" python3 -c "
+import json
+p='/home/frappe/frappe-bench/sites/$SITE/site_config.json'
+with open(p) as f:
+    print(json.load(f)['db_name'])
+")
+
+if ! [[ "$DB_USER" =~ ^[A-Za-z0-9_]+$ ]]; then
+    echo "ERROR: Usuario de base de datos invalido"
+    exit 1
+fi
+
+echo "Usuario: $DB_USER"
+
+echo "Verificando acceso administrativo..."
+
+docker exec -i "$DATABASE" \
+mariadb --defaults-extra-file=/dev/stdin \
+-e "SELECT 1;" < "$CONFIG"
+
+echo "Acceso administrativo correcto."
+
+if [ "${1:-}" != "--repair" ]; then
+    echo "MODO SEGURO: No se modificaron contraseñas."
+    echo "Para ejecutar la recuperación: $0 --repair"
+    exit 0
+fi
+
+echo "Recuperando credenciales..."
+
+docker exec "$BACKEND" python3 - "$SITE" <<'PY'
+PY
+
+echo "Recuperación pendiente de implementación."

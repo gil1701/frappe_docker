@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 # Nombre y etiqueta de la imagen a construir (modifica esta variable).
-IMAGEN="custom051226:16"
+IMAGEN="custom161226:16"
 
 # Ejecutar desde WSL. El proyecto se encuentra en ~/frappe_docker.
 PROJECT_DIR="${1:-$HOME/frappe_docker}"
