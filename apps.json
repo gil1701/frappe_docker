@@ -10,5 +10,9 @@
   {
     "url": "https://github.com/gil1701/pos_next.git",
     "branch": "master"
+  },
+  {
+    "url": "https://github.com/gil1701/dgii_606.git",
+    "branch": "master"
   }
 ]

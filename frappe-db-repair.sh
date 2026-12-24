@@ -5,7 +5,7 @@ umask 077
 BASE="/home/odalis/frappe_docker"
 BACKEND="frappe-test-backend-1"
 DATABASE="frappe-test-db-1"
-SITE="ecf.gutitravel.com.do"
+SITE="gutmer.gutitravel.com.do"
 DB_USER="_3d570be6c239efc2"
 CONFIG="$BASE/.mariadb-test-root.cnf"
 
