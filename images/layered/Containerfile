@@ -47,9 +47,16 @@ COPY patches/flow_server_restart.py \
 /home/frappe/frappe-bench/apps/frappe/frappe/flow/flow_server_restart.py
 COPY patches/register_flow_server_restart_hook.py \
 /home/frappe/frappe-bench/register_flow_server_restart_hook.py
+COPY patches/flow_tool_schema_logging.py \
+/home/frappe/frappe-bench/apps/frappe/flow/harness/src/flow_harness/model/flow_tool_schema_logging.py
+COPY patches/install_flow_tool_schema_logging.py \
+/home/frappe/frappe-bench/install_flow_tool_schema_logging.py
 RUN python /home/frappe/frappe-bench/register_flow_server_restart_hook.py \
   /home/frappe/frappe-bench/apps/frappe/frappe/hooks.py && \
-  rm /home/frappe/frappe-bench/register_flow_server_restart_hook.py
+  python /home/frappe/frappe-bench/install_flow_tool_schema_logging.py \
+  /home/frappe/frappe-bench/apps/frappe/flow/harness/src/flow_harness/model/provider_apis/provider_api.py && \
+  rm /home/frappe/frappe-bench/register_flow_server_restart_hook.py \
+  /home/frappe/frappe-bench/install_flow_tool_schema_logging.py
 
 WORKDIR /home/frappe/frappe-bench
 
