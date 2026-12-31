@@ -8,7 +8,7 @@ services:
       GUNICORN_TIMEOUT: "120"
       GUNICORN_WORKERS: "2"
       DGII_TEST_RECEIVER_URL: http://frontend:8081
-      DGII_TEST_RECEIVER_SITE: ecf.gutitravel.com.do
+      DGII_TEST_RECEIVER_SITE: erp.oproser.com
     image: custom-test-1:16
     networks:
       default: null
